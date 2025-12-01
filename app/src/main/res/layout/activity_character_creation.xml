@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".CharacterCreationActivity">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/text_create_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Create Your Character"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Name -->
+    <EditText
+        android:id="@+id/edit_player_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Enter your name"
+        android:inputType="textPersonName"
+        app:layout_constraintTop_toBottomOf="@id/text_create_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Remaining points -->
+    <TextView
+        android:id="@+id/text_points_remaining"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Points remaining: 5"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/edit_player_name"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- ====== Strength row ====== -->
+    <TextView
+        android:id="@+id/text_label_str"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Strength"
+        app:layout_constraintTop_toBottomOf="@id/text_points_remaining"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_str_minus"
+        app:layout_constraintHorizontal_weight="1" />
+
+    <Button
+        android:id="@+id/button_str_minus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="-"
+        app:layout_constraintTop_toTopOf="@id/text_label_str"
+        app:layout_constraintEnd_toStartOf="@id/text_str_value" />
+
+    <TextView
+        android:id="@+id/text_str_value"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="0"
+        app:layout_constraintTop_toTopOf="@id/text_label_str"
+        app:layout_constraintEnd_toStartOf="@id/button_str_plus" />
+
+    <Button
+        android:id="@+id/button_str_plus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="+"
+        app:layout_constraintTop_toTopOf="@id/text_label_str"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ====== Intelligence row ====== -->
+    <TextView
+        android:id="@+id/text_label_int"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Intelligence"
+        app:layout_constraintTop_toBottomOf="@id/text_label_str"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_int_minus"
+        app:layout_constraintHorizontal_weight="1" />
+
+    <Button
+        android:id="@+id/button_int_minus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="-"
+        app:layout_constraintTop_toTopOf="@id/text_label_int"
+        app:layout_constraintEnd_toStartOf="@id/text_int_value" />
+
+    <TextView
+        android:id="@+id/text_int_value"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="0"
+        app:layout_constraintTop_toTopOf="@id/text_label_int"
+        app:layout_constraintEnd_toStartOf="@id/button_int_plus" />
+
+    <Button
+        android:id="@+id/button_int_plus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="+"
+        app:layout_constraintTop_toTopOf="@id/text_label_int"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ====== Dexterity row ====== -->
+    <TextView
+        android:id="@+id/text_label_dex"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Dexterity"
+        app:layout_constraintTop_toBottomOf="@id/text_label_int"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_dex_minus"
+        app:layout_constraintHorizontal_weight="1" />
+
+    <Button
+        android:id="@+id/button_dex_minus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="-"
+        app:layout_constraintTop_toTopOf="@id/text_label_dex"
+        app:layout_constraintEnd_toStartOf="@id/text_dex_value" />
+
+    <TextView
+        android:id="@+id/text_dex_value"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="0"
+        app:layout_constraintTop_toTopOf="@id/text_label_dex"
+        app:layout_constraintEnd_toStartOf="@id/button_dex_plus" />
+
+    <Button
+        android:id="@+id/button_dex_plus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="+"
+        app:layout_constraintTop_toTopOf="@id/text_label_dex"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ====== Charisma row ====== -->
+    <TextView
+        android:id="@+id/text_label_cha"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Charisma"
+        app:layout_constraintTop_toBottomOf="@id/text_label_dex"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_cha_minus"
+        app:layout_constraintHorizontal_weight="1" />
+
+    <Button
+        android:id="@+id/button_cha_minus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="-"
+        app:layout_constraintTop_toTopOf="@id/text_label_cha"
+        app:layout_constraintEnd_toStartOf="@id/text_cha_value" />
+
+    <TextView
+        android:id="@+id/text_cha_value"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="0"
+        app:layout_constraintTop_toTopOf="@id/text_label_cha"
+        app:layout_constraintEnd_toStartOf="@id/button_cha_plus" />
+
+    <Button
+        android:id="@+id/button_cha_plus"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="+"
+        app:layout_constraintTop_toTopOf="@id/text_label_cha"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Confirm button -->
+    <Button
+        android:id="@+id/button_confirm_character"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Confirm"
+        app:layout_constraintTop_toBottomOf="@id/text_label_cha"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

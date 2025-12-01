@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_task"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp"
+    app:cardUseCompatPadding="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <!-- Skill icon -->
+        <ImageView
+            android:id="@+id/image_task_skill_icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_launcher_foreground"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Task title -->
+        <TextView
+            android:id="@+id/text_task_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/image_task_skill_icon"
+            app:layout_constraintEnd_toStartOf="@id/button_task_complete"
+            tools:text="Go to the gym and do a full body workout" />
+
+        <!-- Skill name -->
+        <TextView
+            android:id="@+id/text_task_skill_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginStart="12dp"
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+            app:layout_constraintTop_toBottomOf="@id/text_task_title"
+            app:layout_constraintStart_toEndOf="@id/image_task_skill_icon"
+            tools:text="Strength" />
+
+        <!-- Difficulty chip -->
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_task_difficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textAllCaps="false"
+            app:chipIconVisible="false"
+            app:layout_constraintBaseline_toBaselineOf="@id/text_task_skill_name"
+            app:layout_constraintStart_toEndOf="@id/text_task_skill_name"
+            tools:text="Medium" />
+
+        <!-- Deadline -->
+        <TextView
+            android:id="@+id/text_task_deadline"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/button_task_complete"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="@id/text_task_skill_name"
+            app:layout_constraintTop_toBottomOf="@id/text_task_skill_name"
+            app:layout_constraintVertical_bias="1.0"
+            tools:text="Due: 2025-11-30" />
+
+        <!-- Complete button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_task_complete"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/complete"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_done_24"
+            app:iconGravity="textStart"
+            app:iconPadding="4dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>
