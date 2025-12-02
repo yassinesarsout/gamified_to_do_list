@@ -25,6 +25,7 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     private RecyclerView recyclerTasks;
+    private RecyclerView recyclerSkills;
     private TaskAdapter taskAdapter;
     private ArrayList<Task> taskList;
     private FloatingActionButton fabAddTask;
@@ -55,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void initViews() {
         recyclerTasks = findViewById(R.id.recycler_tasks);
+        recyclerSkills = findViewById(R.id.recycler_skills);
         fabAddTask = findViewById(R.id.fab_add_task);
         toolbar = findViewById(R.id.toolbar);
 
@@ -70,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
         // Default values
         String playerName = "Hero";
         str = intel = dex = cha = 0;
+        Skills skills = new Skills();
 
         // Get data from CharacterCreationActivity
         Bundle extras = getIntent().getExtras();
@@ -80,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
             dex = extras.getInt("dex", 0);
             cha = extras.getInt("cha", 0);
         }
+
 
         // Apply to UI
         if (textPlayerName != null) {
