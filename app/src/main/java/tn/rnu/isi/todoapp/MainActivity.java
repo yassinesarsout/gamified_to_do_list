@@ -27,7 +27,9 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView recyclerTasks;
     private RecyclerView recyclerSkills;
     private TaskAdapter taskAdapter;
+    private SkillAdapter skillAdapter;
     private ArrayList<Task> taskList;
+    private ArrayList<Skill> skillList;
     private FloatingActionButton fabAddTask;
     private MaterialToolbar toolbar;
 
@@ -50,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main); // make sure this is your layout name
 
         initViews();
+        setupRecyclerViewSkills();
         setupRecyclerView();
         setupFab();
     }
@@ -72,7 +75,6 @@ public class MainActivity extends AppCompatActivity {
         // Default values
         String playerName = "Hero";
         str = intel = dex = cha = 0;
-        Skills skills = new Skills();
 
         // Get data from CharacterCreationActivity
         Bundle extras = getIntent().getExtras();
@@ -116,6 +118,20 @@ public class MainActivity extends AppCompatActivity {
 
         recyclerTasks.setLayoutManager(new LinearLayoutManager(this));
         recyclerTasks.setAdapter(taskAdapter);
+    }
+    private void setupRecyclerViewSkills() {
+        skillList = new ArrayList<>();
+
+        skillList.add(new Skill("Strength", str));
+        skillList.add(new Skill("Intelligence", intel));
+        skillList.add(new Skill("Dexterity", dex));
+        skillList.add(new Skill("Charisma", cha));
+
+        skillAdapter = new SkillAdapter(this, skillList);
+        recyclerSkills.setLayoutManager(
+                new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        );
+        recyclerSkills.setAdapter(skillAdapter);
     }
 
     private void applyTaskCompletion(Task task) {
