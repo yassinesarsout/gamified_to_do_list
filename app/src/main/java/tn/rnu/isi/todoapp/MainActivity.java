@@ -1,5 +1,12 @@
 package tn.rnu.isi.todoapp; // change if needed
 
+import android.Manifest;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,9 +18,12 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -45,17 +55,128 @@ public class MainActivity extends AppCompatActivity {
     private int currentLevel = 1;
     private int currentXp = 0;
     private int xpForNextLevel = 50;
+    private static final int REQUEST_ACTIVITY_RECOGNITION = 1001;
+
+    private TextView textStepsToday;
+
+    private int stepsToday = 0;
+    private int lastStepsCountedForRewards = 0;
+
+
+
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main); // make sure this is your layout name
+        setContentView(R.layout.activity_main);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) { // Android 10+
+            if (checkSelfPermission(Manifest.permission.ACTIVITY_RECOGNITION)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(
+                        new String[]{Manifest.permission.ACTIVITY_RECOGNITION},
+                        REQUEST_ACTIVITY_RECOGNITION
+                );
+            } else {
+                startStepCounterService();
+            }
+        } else {
+            // Pre-Q, no runtime permission required
+            startStepCounterService();
+        }
+// make sure this is your layout name
 
         initViews();
         setupRecyclerViewSkills();
         setupRecyclerView();
         setupFab();
     }
+
+    private BroadcastReceiver stepReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (StepCounterService.ACTION_STEPS_UPDATED.equals(intent.getAction())) {
+                stepsToday = intent.getIntExtra(StepCounterService.EXTRA_STEPS_TODAY, 0);
+                onStepsUpdated(stepsToday);
+            }
+        }
+    };
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        IntentFilter filter = new IntentFilter(StepCounterService.ACTION_STEPS_UPDATED);
+        LocalBroadcastManager.getInstance(this).registerReceiver(stepReceiver, filter);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(stepReceiver);
+    }
+
+    private void onStepsUpdated(int stepsToday) {
+        textStepsToday.setText("Steps today: " + stepsToday);
+
+        int stepsSinceLastReward = stepsToday - lastStepsCountedForRewards;
+        int threshold = 10; // e.g. every 50 steps
+
+        if (stepsSinceLastReward >= threshold) {
+            int rewardBlocks = stepsSinceLastReward / threshold;
+            int xpPerBlock = 5;
+            int strPerBlock = 1;
+
+            int xpGain = rewardBlocks * xpPerBlock;
+            int strGain = rewardBlocks * strPerBlock;
+
+            // Update STR stat
+            this.str += strGain;
+
+            // Give XP using your existing XP system
+            addXpFromSteps(xpGain);
+
+            lastStepsCountedForRewards += rewardBlocks * threshold;
+
+            Toast.makeText(this,
+                    "Walked " + (rewardBlocks * threshold) + " steps! +" + xpGain + " XP, +" + strGain + " STR",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            // Also refresh any UI sections showing STR
+            updateSkillStatsUI();
+        }
+    }
+
+
+    private void addXpFromSteps(int xpGain) {
+        currentXp += xpGain;
+
+        while (currentXp >= xpForNextLevel) {
+            currentXp -= xpForNextLevel;
+            currentLevel++;
+            xpForNextLevel = currentLevel * 50;
+            onLevelUp();
+        }
+
+        updateXpUi();
+    }
+
+
+    private void updateXpUi() {
+        textLevel.setText("Level " + currentLevel);
+        textXpValue.setText(currentXp + " / " + xpForNextLevel + " XP");
+
+        int progressPercent = (int) ((currentXp * 100f) / xpForNextLevel);
+        progressXp.setProgress(progressPercent);
+    }
+
+
+    private void updateSkillStatsUI() {
+        // Example: if you have TextViews: textStr, textInt, textDex, textCha
+        //skillList.set(skillList.indexOf("str"), new Skill("Strength", str));
+        //skillAdapter.notifyItemChanged(skillList.indexOf("str"))
+    }
+
 
     private void initViews() {
         recyclerTasks = findViewById(R.id.recycler_tasks);
@@ -71,6 +192,9 @@ public class MainActivity extends AppCompatActivity {
         textLevel = findViewById(R.id.text_level);
         textXpValue = findViewById(R.id.text_xp_value);
         progressXp = findViewById(R.id.progress_xp);
+
+        textStepsToday = findViewById(R.id.textStepsToday);
+
 
         // Default values
         String playerName = "Hero";
@@ -245,4 +369,24 @@ public class MainActivity extends AppCompatActivity {
 
         builder.create().show();
     }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_ACTIVITY_RECOGNITION) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                startStepCounterService();
+            } else {
+                Toast.makeText(this, "Step counting permission denied", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+    private void startStepCounterService() {
+        Intent serviceIntent = new Intent(this, StepCounterService.class);
+        ContextCompat.startForegroundService(this, serviceIntent);
+    }
+
+
 }

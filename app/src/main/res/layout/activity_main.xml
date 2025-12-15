@@ -108,6 +108,16 @@
                     app:layout_constraintBaseline_toBaselineOf="@id/text_level"
                     app:layout_constraintStart_toEndOf="@id/text_level" />
 
+                <TextView
+                    android:id="@+id/textStepsToday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Steps today: 0"
+                    android:textStyle="bold"
+                    android:padding="8dp"
+                    app:layout_constraintBaseline_toBaselineOf="@id/text_xp_value"
+                    app:layout_constraintStart_toEndOf="@id/text_xp_value"/>
+
                 <!-- XP Progress Bar -->
                 <ProgressBar
                     android:id="@+id/progress_xp"
